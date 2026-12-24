@@ -39,4 +39,21 @@ async function main(searchTerm) {
   }
 }
 
-function displayMovies(movies)
+function displayMovies(movies) {
+  const movieResults = movies.map((movie) => {
+    const poster = movie.Poster 
+    return `
+    <div class="movie-card">
+          <img
+            class="movie-card__img"
+            src="${poster}"
+          />
+          <h2 class="movie-card__title">${movie.Title}</h2>
+          <p class="movie-card__year">${movie.Year}</p>
+        </div>
+        `;
+      }).join('');
+
+      moviesGrid.innerHTML = movieResults
+}
+
