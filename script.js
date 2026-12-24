@@ -31,5 +31,12 @@ async function main(searchTerm) {
     resultsInfo.textContent = `Showing: ${searchTerm}`;
     sortSelect.value = 'default';
     displayMovies(currentMovies);
+  } 
+  else {
+    resultsInfo.textContent = `Showing: ${searchTerm}`;
+    moviesGrid.innerHTML = '<p>Sorry, there are no results for this search.</p>';
+    currentMovies = [];
   }
 }
+
+function displayMovies(movies)
