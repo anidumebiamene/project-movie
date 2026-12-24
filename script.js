@@ -17,7 +17,19 @@ searchForm.addEventListener('submit', (event) => {
   event.preventDefault();
   const searchTerm = searchInput.value.trim();
   if (searchTerm) {
-    fetchMovies(searchTerm);
+    main(searchTerm);
   }
 
 })
+
+async function main(searchTerm) {
+  const res = await fetch(`https://www.omdbapi.com/?apikey=${API_KEY}&s=${searchTerm}`);
+  const amamive = await res.json();
+
+  if (amamive.Response === 'True') {
+    currentMovies = amamive.Search;
+    resultsInfo.textContent = `Showing: ${searchTerm}`;
+    sortSelect.value = 'default';
+    displayMovies(currentMovies);
+  }
+}
