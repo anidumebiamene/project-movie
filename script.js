@@ -23,6 +23,13 @@ searchForm.addEventListener('submit', (event) => {
 })
 
 async function main(searchTerm) {
+  const loading = document.getElementById("loading");
+  loading.style.display = "block";
+
+  await new Promise((resolve) => {
+    setTimeout(resolve, 2000);
+  });
+
   const res = await fetch(`https://www.omdbapi.com/?apikey=${API_KEY}&s=${searchTerm}`);
   const amamive = await res.json();
 
@@ -31,8 +38,7 @@ async function main(searchTerm) {
     resultsInfo.textContent = `Showing: ${searchTerm}`;
     sortSelect.value = 'default';
     displayMovies(currentMovies);
-  } 
-  else {
+  } else {
     resultsInfo.textContent = `Showing: ${searchTerm}`;
     moviesGrid.innerHTML = '<p>Sorry, there are no results for this search.</p>';
     currentMovies = [];
