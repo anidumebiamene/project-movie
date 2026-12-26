@@ -23,11 +23,17 @@ searchForm.addEventListener('submit', (event) => {
 })
 
 async function main(searchTerm) {
-  const loading = document.getElementById("loading");
-  loading.style.display = "block";
-
+  moviesGrid.innerHTML = Array(6).fill(`
+  <div class="movie-card--skeleton">
+    <div class="movie-card__img--skeleton"></div>
+    <div class="movie-card__title--skeleton"></div>
+    <div class="movie-card__year--skeleton"></div>
+  </div>
+`).join('');
+  
+  
   await new Promise((resolve) => {
-    setTimeout(resolve, 2000);
+    // setTimeout(resolve, 1000);
   });
 
   const res = await fetch(`https://www.omdbapi.com/?apikey=${API_KEY}&s=${searchTerm}`);
