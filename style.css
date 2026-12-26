@@ -182,7 +182,23 @@ main {
   max-width: 1200px;
   justify-content: center;
   margin: -20px auto;
-  display: none;
+}
+
+.movies__loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 40px;
+  font-size: 80px;
+  color: #0a0000;
+}
+
+.movies__loading--spinner {
+  display: none !important; 
+}
+
+.movies__loading .movies__loading--spinner {
+  display: block !important;
 }
 
 .fa-spinner {

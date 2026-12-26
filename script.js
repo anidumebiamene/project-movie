@@ -23,6 +23,7 @@ searchForm.addEventListener('submit', (event) => {
 })
 
 async function main(searchTerm) {
+  
   moviesGrid.innerHTML = Array(6).fill(`
   <div class="movie-card--skeleton">
     <div class="movie-card__img--skeleton"></div>
@@ -31,10 +32,11 @@ async function main(searchTerm) {
   </div>
 `).join('');
   
-  
+   document.body.classList += ' movies__loading'
   await new Promise((resolve) => {
-    // setTimeout(resolve, 1000);
+    setTimeout(resolve, 1000);
   });
+   document.body.classList.remove('movies__loading')
 
   const res = await fetch(`https://www.omdbapi.com/?apikey=${API_KEY}&s=${searchTerm}`);
   const amamive = await res.json();
